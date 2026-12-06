@@ -126,7 +126,7 @@ menu "MTK runqueue statistic calculation"
 
 config MTK_SCHED_RQAVG_KS
 	bool "Enable runqueue stat calculation used in kernel space operation"
-	depends on SMP && SCHED_HMP
+	depends on SMP
 	help
 	  MTK ruqueue statistic kernel space CPUfreq governors, e.g., hotplug
 	  TLP estimation,
@@ -135,7 +135,7 @@ config MTK_SCHED_RQAVG_KS
 
 config MTK_SCHED_RQAVG_US
 	bool "Enable runqueue stat calculation used in user space operation"
-	depends on SMP && SCHED_HMP && HIGH_RES_TIMERS
+	depends on SMP && HIGH_RES_TIMERS
 	help
 	  MTK runqueue staticsic calculation
 	  used in user space operation.

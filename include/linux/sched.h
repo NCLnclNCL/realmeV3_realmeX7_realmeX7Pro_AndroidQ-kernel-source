@@ -595,7 +595,9 @@ static inline unsigned int sched_get_cpu_util(int cpu)
 #endif
 #ifdef VENDOR_EDIT
 //cuixiaogang@swdp.shanghai, 2018/3/18, export some symbol
+#ifdef CONFIG_MTK_SCHED_BOOST
 extern bool sched_boost(void);
+#endif /* VENDOR_EDIT */
 extern int sched_set_updown_migrate(unsigned int up_pct, unsigned int down_pct);
 extern int sched_get_updown_migrate(unsigned int *up_pct, unsigned int *down_pct);
 #endif /* VENDOR_EDIT */
@@ -614,7 +616,9 @@ extern int sched_set_boost(int enable);
 extern void free_task_load_ptrs(struct task_struct *p);
 #ifdef VENDOR_EDIT
 //cuixiaogang@swdp.shanghai, 2018/3/18, export some symbol
+#ifdef CONFIG_MTK_SCHED_BOOST
 extern int sched_boost(void);
+#endif /* VENDOR_EDIT */
 extern int sched_set_updown_migrate(unsigned int *up_pct, unsigned int *down_pct);
 extern void sched_get_updown_migrate(unsigned int *up_pct, unsigned int *down_pct);
 #endif /* VENDOR_EDIT */

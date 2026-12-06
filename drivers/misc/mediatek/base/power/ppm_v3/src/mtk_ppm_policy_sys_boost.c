@@ -583,12 +583,12 @@ static int __init ppm_sysboost_policy_init(void)
 	ppm_info("@%s: register %s done!\n", __func__, sysboost_policy.name);
 
 out:
-#ifdef VENDOR_EDIT
+//#ifdef VENDOR_EDIT
     //cuixiaogang@SRC.hypnus. enable systboost policy by default
-    sysboost_policy.is_enabled = true;
-#else
+//    sysboost_policy.is_enabled = true;
+//#else
     sysboost_policy.is_enabled = false;
-#endif /* VENDOR_EDIT */
+//#endif /* VENDOR_EDIT */
 	FUNC_EXIT(FUNC_LV_POLICY);
 
 	return ret;

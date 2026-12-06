@@ -35,7 +35,7 @@ static struct pm_qos_request hypnus_ddr_qos_request;
 
 extern void sched_get_nr_running_avg(int *avg, int *iowait_avg);
 extern int mt_gpufreq_scene_protect(unsigned int min_freq, unsigned int max_freq);
-extern int set_sched_boost(unsigned int val);
+//extern int set_sched_boost(unsigned int val);
 extern int sched_deisolate_cpu(int cpu);
 extern int sched_isolate_cpu(int cpu);
 #if 0
@@ -80,7 +80,7 @@ static int mt_get_cpu_load(u32 cpu)
 
 static int mt_set_boost(u32 boost)
 {
-	set_sched_boost(boost);
+	//set_sched_boost(boost);
 	return 0;
 }
 

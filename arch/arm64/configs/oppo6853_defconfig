@@ -729,7 +729,7 @@ CONFIG_OPPO_FORCE_DUMP=n
 #endif
 
 #//yangmingjin@realme.com, 2020/05/19, Add for power debug
-CONFIG_POWER_HELPER_SUPPORT=y
+CONFIG_POWER_HELPER_SUPPORT=n
 #ifdef VEDOR_EDIT
 #Kun.Zhou@ROM.Framework, 2019/09/23, add for hans freeze manager
 CONFIG_OPPO_HANS=y
@@ -763,14 +763,14 @@ CONFIG_MTK_SECURITY_SW_SUPPORT=y
 
 #ifdef OPLUS_FEATURE_LOWMEM_DBG
 #Hailong.Liu@BSP.Kernel.MM, 2020/06/19, Add for dump memory usage when lowmmem occurs.
-CONFIG_OPLUS_FEATURE_LOWMEM_DBG=y
+CONFIG_OPLUS_FEATURE_LOWMEM_DBG=n
 #endif /* OPLUS_FEATURE_LOWMEM_DBG */
 
 #ifdef VENDOR_EDIT
 #/*Kui.Zhang@BSP.Kernel.MM, 2020-06-08, enable memleak detect feature*/
-CONFIG_KMALLOC_DEBUG=y
-CONFIG_VMALLOC_DEBUG=y
-CONFIG_DUMP_TASKS_MEM=y
+CONFIG_KMALLOC_DEBUG=n
+CONFIG_VMALLOC_DEBUG=n
+CONFIG_DUMP_TASKS_MEM=n
 
 #Hailong.Liu@BSP.MM, 2020-03-18, add for svelte
 CONFIG_OPPO_SVELTE=y

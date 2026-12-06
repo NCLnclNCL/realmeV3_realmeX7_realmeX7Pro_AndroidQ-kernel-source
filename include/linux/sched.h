@@ -203,7 +203,7 @@ struct task_group;
 
 #endif
 
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 struct uifirst_d_state {
 	u64 iowait_ns;
@@ -1468,7 +1468,7 @@ struct task_struct {
 	short nice_backup;
 	atomic_t inherit_types;
 #endif
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 	int stuck_trace;
 	struct oppo_uifirst_monitor_info oppo_stuck_info;

@@ -1827,14 +1827,14 @@ fetch_events:
 			}
 
 			spin_unlock_irqrestore(&ep->lock, flags);
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 			current->in_epoll = 1;
 #endif
 			if (!freezable_schedule_hrtimeout_range(to, slack,
 								HRTIMER_MODE_ABS))
 				timed_out = 1;
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 			current->in_epoll = 0;
 #endif

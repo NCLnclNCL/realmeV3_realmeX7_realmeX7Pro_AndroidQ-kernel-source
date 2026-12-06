@@ -303,12 +303,12 @@ __rwsem_down_read_failed_common(struct rw_semaphore *sem, int state)
 			raw_spin_unlock_irq(&sem->wait_lock);
 			break;
 		}
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 		current->in_downread = 1;
 #endif
 		schedule();
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 		current->in_downread = 0;
 #endif
@@ -615,12 +615,12 @@ __rwsem_down_write_failed_common(struct rw_semaphore *sem, int state)
 			if (signal_pending_state(state, current))
 				goto out_nolock;
 
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 			current->in_downwrite = 1;
 #endif
 			schedule();
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 			current->in_downwrite = 0;
 #endif

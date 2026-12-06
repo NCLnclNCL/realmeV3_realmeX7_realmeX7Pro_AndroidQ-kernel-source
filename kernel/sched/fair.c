@@ -39,7 +39,7 @@
 #include "sched.h"
 #include "tune.h"
 #include "walt.h"
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // wenbin.liu@PSW.BSP.MM, 2018/05/02
 // Add for get cpu load
 #include <soc/oppo/oppo_healthinfo.h>
@@ -894,7 +894,7 @@ static void update_tg_load_avg(struct cfs_rq *cfs_rq, int force)
 }
 #endif /* CONFIG_SMP */
 
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 extern void  update_stuck_trace_info(struct task_struct *tsk, int trace_type, unsigned int cpu, u64 delta);
 #endif
@@ -931,7 +931,7 @@ static void update_curr(struct cfs_rq *cfs_rq)
 		trace_sched_stat_runtime(curtask, delta_exec, curr->vruntime);
 		cpuacct_charge(curtask, delta_exec);
 		account_group_exec_runtime(curtask, delta_exec);
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT)
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 		update_stuck_trace_info(curtask, UIFIRST_TRACE_RUNNING, cpu_of(rq_of(cfs_rq)), delta_exec);
 #endif
@@ -963,7 +963,7 @@ update_stats_wait_start(struct cfs_rq *cfs_rq, struct sched_entity *se)
 	schedstat_set(se->statistics.wait_start, wait_start);
 }
 
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT) 
 // wenbin.liu@PSW.BSP.MM, 2018/05/09
 // Add for cat io_wait stats
 extern void ohm_schedstats_record(int sched_type, int fg, u64 delta);
@@ -991,12 +991,12 @@ update_stats_wait_end(struct cfs_rq *cfs_rq, struct sched_entity *se)
 			schedstat_set(se->statistics.wait_start, delta);
 			return;
 		}
-#if defined (VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined (VENDOR_EDIT)
 // wenbin.liu@PSW.BSP.MM, 2018/05/26
 // Add for get sched latency stat
     	ohm_schedstats_record(OHM_SCHED_SCHEDLATENCY, task_is_fg(p), (delta >> 20));
 #endif /*VENDOR_EDIT*/
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT) 
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 		update_stuck_trace_info(p, UIFIRST_TRACE_RUNNABLE, 0, delta);
 #endif
@@ -1040,7 +1040,7 @@ update_stats_enqueue_sleeper(struct cfs_rq *cfs_rq, struct sched_entity *se)
 		if (tsk) {
 			account_scheduler_latency(tsk, delta >> 10, 1);
 			trace_sched_stat_sleep(tsk, delta);
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT) 
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 			update_stuck_trace_info(tsk, UIFIRST_TRACE_SSTATE, 0, delta);
 #endif
@@ -1063,7 +1063,7 @@ update_stats_enqueue_sleeper(struct cfs_rq *cfs_rq, struct sched_entity *se)
 				schedstat_add(se->statistics.iowait_sum, delta);
 				schedstat_inc(se->statistics.iowait_count);
 				trace_sched_stat_iowait(tsk, delta);
-#if defined (VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined (VENDOR_EDIT) 
 // wenbin.liu@PSW.BSP.MM, 2018/05/09
 // Add for get iowait
 				ohm_schedstats_record(OHM_SCHED_IOWAIT, task_is_fg(tsk), (delta >> 20));
@@ -1082,7 +1082,7 @@ update_stats_enqueue_sleeper(struct cfs_rq *cfs_rq, struct sched_entity *se)
 					abnormal_handle(IO_WAIT, tsk->pid);
 #endif
 			}
-#if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_HEALTHINFO)
+#if defined(VENDOR_EDIT) 
 // Liujie.Xie@TECH.Kernel.Sched, 2019/08/29, add for stuck monitor
 			update_stuck_trace_info(tsk, UIFIRST_TRACE_DSTATE, 0, delta);
 #endif

@@ -10,6 +10,8 @@
 # Normal rules (sorted alphabetically)
 #
 .*
+*.patch
+*.rej
 *.a
 *.bin
 *.bz2

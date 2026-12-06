@@ -109,15 +109,15 @@ root_schedtune = {
  */
 #ifdef CONFIG_MTK_IO_BOOST
 #ifdef VENDOR_EDIT
-#define BOOSTGROUPS_COUNT 8
+#define BOOSTGROUPS_COUNT 10
 #else
-#define BOOSTGROUPS_COUNT 6
+#define BOOSTGROUPS_COUNT 10
 #endif
 #else
 #ifdef VENDOR_EDIT
-#define BOOSTGROUPS_COUNT 7
+#define BOOSTGROUPS_COUNT 10
 #else
-#define BOOSTGROUPS_COUNT 5
+#define BOOSTGROUPS_COUNT 10
 #endif
 #endif
 

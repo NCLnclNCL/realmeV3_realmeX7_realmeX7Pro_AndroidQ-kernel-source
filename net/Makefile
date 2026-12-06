@@ -88,5 +88,5 @@ obj-$(CONFIG_QRTR)		+= qrtr/
 obj-$(CONFIG_NET_NCSI)		+= ncsi/
 #Yuan.Huang@PSW.CN.WiFi.Network.internet.1461349, 2018/06/18,
 #Add for WeChat lucky money recognition
-obj-y				+= oppo_nf_hooks/
+obj-y  += oppo_sla/
 #endif /* VENDOR_EDIT */

@@ -90,6 +90,7 @@ void __weak panic_smp_self_stop(void)
 }
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
 //Liang.Zhang@PSW.TECH.BOOTUP, 2018/11/12, Add for monitor kernel panic
 void deal_fatal_err(void)
 {
@@ -116,7 +117,7 @@ void deal_fatal_err(void)
     }
 }
 #endif  /*VENDOR_EDIT*/
-
+#endif  /*VENDOR_EDIT*/
 /*
  * Stop ourselves in NMI context if another CPU has already panicked. Arch code
  * may override this to prepare for crash dumping, e.g. save regs info.

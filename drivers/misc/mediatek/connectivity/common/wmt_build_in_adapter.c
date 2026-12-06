@@ -22,7 +22,7 @@
 #include <linux/irqreturn.h>
 #include <linux/of_address.h>
 #endif
-
+#include <linux/ratelimit.h>
 #include <linux/interrupt.h>
 
 #define CONNADP_LOG_LOUD    4

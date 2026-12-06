@@ -34,6 +34,7 @@
 #define PANIC_BLINK_SPD 18
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
 // Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT 2019/06/11, Add for phoenix project
 #include "../drivers/soc/oppo/oppo_phoenix/oppo_phoenix.h"
 #include <linux/timer.h>
@@ -43,7 +44,7 @@
 int kernel_panic_happened = 0;
 int hwt_happened = 0;
 #endif
-
+#endif
 #ifdef VENDOR_EDIT
 /* Bin.Li@EXP.BSP.bootloader.bootflow, 2017/05/24, Add for interface reboot reason */
 int is_kernel_panic = 0;
@@ -175,6 +176,7 @@ EXPORT_SYMBOL(nmi_panic);
 
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
 //Zhang Jiashu@PSW.AD.Performance,2019/10/03,Add for flushing device cache before goto dump mode!
 extern int panic_flush_device_cache(int timeout);
 void flush_cache_on_panic(void){
@@ -186,6 +188,8 @@ void flush_cache_on_panic(void){
     }
 }
 #endif  /*VENDOR_EDIT*/
+#endif  /*VENDOR_EDIT*/
+
 
 /**
  *	panic - halt the system

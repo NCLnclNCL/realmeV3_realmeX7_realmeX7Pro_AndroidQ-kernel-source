@@ -585,9 +585,11 @@ asmlinkage __visible void __init start_kernel(void)
 	mm_init();
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
 	// Kun.Hu@PSW.TECH.RELIABILTY, 2018/11/15, add for project phoenix(hang oppo)
 	if(phx_set_boot_stage)
 		phx_set_boot_stage(KERNEL_MM_INIT_DONE);
+#endif
 #endif
 	ftrace_init();
 
@@ -643,9 +645,11 @@ asmlinkage __visible void __init start_kernel(void)
 	local_irq_enable();
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
     // Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT 2019/06/11, Add for phoenix project
 	if(phx_set_boot_stage)
 		phx_set_boot_stage(KERNEL_LOCAL_IRQ_ENABLE);
+#endif
 #endif
 	kmem_cache_init_late();
 
@@ -718,9 +722,11 @@ asmlinkage __visible void __init start_kernel(void)
 	delayacct_init();
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
     // Kun.Hu@PSW.TECH.RELIABILTY, 2018/11/15, add for project phoenix(hang oppo)
 	if(phx_set_boot_stage)
 		phx_set_boot_stage(KERNEL_DELAYACCT_INIT_DONE);
+#endif
 #endif
 	check_bugs();
 
@@ -970,18 +976,22 @@ static void __init do_basic_setup(void)
 	shmem_init();
 	driver_init();
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
     // Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT 2019/06/11, Add for phoenix project
 	if(phx_set_boot_stage)
 		phx_set_boot_stage(KERNEL_DRIVER_INIT_DONE);
+#endif
 #endif
 	init_irq_proc();
 	do_ctors();
 	usermodehelper_enable();
 	do_initcalls();
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
     // Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT 2019/06/11, Add for phoenix project
 	if(phx_set_boot_stage)
 		phx_set_boot_stage(KERNEL_DO_INITCALLS_DONE);
+#endif
 #endif
 }
 
@@ -1078,9 +1088,11 @@ static int __ref kernel_init(void *unused)
 		log_boot("Kernel_init_done");
 #endif
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
         // Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT 2019/06/11, Add for phoenix project
 	if(phx_set_boot_stage)
 		phx_set_boot_stage(KERNEL_INIT_DONE);
+#endif
 #endif
 	if (ramdisk_execute_command) {
 		ret = run_init_process(ramdisk_execute_command);
@@ -1149,9 +1161,11 @@ static noinline void __init kernel_init_freeable(void)
 	do_basic_setup();
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
     // Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT 2019/06/11, Add for phoenix project
 	if(phx_set_boot_stage)
 		phx_set_boot_stage(KERNEL_DO_BASIC_SETUP_DONE);
+#endif
 #endif
 	/* Open the /dev/console on the rootfs, this should never fail */
 	if (sys_open((const char __user *) "/dev/console", O_RDWR, 0) < 0)

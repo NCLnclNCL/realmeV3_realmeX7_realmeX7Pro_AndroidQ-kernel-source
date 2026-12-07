@@ -471,7 +471,7 @@ obj-$(CONFIG_THERMAL) += mtk_ts_charger.o
 
 #ifdef VENDOR_EDIT
 #Feiping.Li@Cam.Drv, 20200605, add for flashlight ntc
-obj-$(CONFIG_THERMAL) += mtk_ts_flashlight.o
+#obj-$(CONFIG_THERMAL) += mtk_ts_flashlight.o
 #endif
 
 ifneq ($(CONFIG_MTK_COMBO_WIFI),)

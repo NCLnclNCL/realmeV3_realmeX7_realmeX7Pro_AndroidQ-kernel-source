@@ -58,7 +58,28 @@ extern int oppo_mtk_drm_sethbm(struct drm_crtc *crtc, unsigned int hbm_mode);
 extern int oppo_mtk_drm_setcabc(struct drm_crtc *crtc, unsigned int hbm_mode);
 extern struct mtk_panel_ext *mtk_dsi_get_panel_ext(struct mtk_ddp_comp *comp);
 extern int mtkfb_set_aod_backlight_level(unsigned int level);
+static int offset = 0;
 
+static ssize_t oppo_display_get_offset(struct device *dev,
+        struct device_attribute *attr, char *buf)
+{
+    return sprintf(buf, "%d\n", offset);
+}
+
+static ssize_t oppo_display_set_offset(struct device *dev,
+        struct device_attribute *attr, const char *buf, size_t count)
+{
+    int value;
+    int ret;
+
+    ret = kstrtoint(buf, 10, &value);
+    if (ret)
+        return ret;
+
+    offset = value;
+
+    return count;
+}
 bool oppo_mtk_drm_get_hbm_state(void)
 {
     bool hbm_en = false;
@@ -96,12 +117,13 @@ static ssize_t oppo_display_set_brightness(struct device *dev,
 	int ret;
 	struct drm_crtc *crtc;
 	struct drm_device *ddev = get_drm_device();
-	unsigned int oppo_set_brightness = 0;
+	int oppo_set_brightness = 0;
 
-	ret = kstrtouint(buf, 10, &oppo_set_brightness);
+	ret = kstrtoint(buf, 10, &oppo_set_brightness);
 
-	printk("%s %d\n", __func__, oppo_set_brightness);
-
+	printk("origin brightness %s %d\n", __func__, oppo_set_brightness);
+    oppo_set_brightness -=offset;
+	printk("new brightness %s %d\n", __func__, oppo_set_brightness);
 	if (oppo_set_brightness > OPPO_MAX_BRIGHTNESS || oppo_set_brightness < OPPO_MIN_BRIGHTNESS) {
 		printk(KERN_ERR "%s, brightness:%d out of scope\n", __func__, oppo_set_brightness);
 		return num;
@@ -927,6 +949,9 @@ static DEVICE_ATTR(dimlayer_bl_en, S_IRUGO|S_IWUSR, oppo_display_get_dc_enable, 
 static DEVICE_ATTR(dim_dc_alpha, S_IRUGO|S_IWUSR, oppo_display_get_dim_dc_alpha, oppo_display_set_dim_dc_alpha);
 static DEVICE_ATTR(oppo_brightness, S_IRUGO|S_IWUSR, oppo_display_get_brightness, oppo_display_set_brightness);
 static DEVICE_ATTR(oppo_max_brightness, S_IRUGO|S_IWUSR, oppo_display_get_max_brightness, NULL);
+
+static DEVICE_ATTR(offset, S_IRUGO | S_IWUSR, oppo_display_get_offset, oppo_display_set_offset);
+
 static DEVICE_ATTR(hbm, S_IRUGO|S_IWUSR, oppo_display_get_hbm, oppo_display_set_hbm);
 static DEVICE_ATTR(fingerprint_notify, S_IRUGO|S_IWUSR, NULL, fingerprint_notify_trigger);
 static DEVICE_ATTR(aod_area, S_IRUGO|S_IWUSR, NULL, oppo_display_set_aod_area);
@@ -952,6 +977,9 @@ static struct attribute *oppo_display_attrs[] = {
 	&dev_attr_dim_dc_alpha.attr,
 	&dev_attr_oppo_brightness.attr,
 	&dev_attr_oppo_max_brightness.attr,
+
+	&dev_attr_offset.attr,
+
 	&dev_attr_hbm.attr,
 	&dev_attr_fingerprint_notify.attr,
 	&dev_attr_aod_area.attr,

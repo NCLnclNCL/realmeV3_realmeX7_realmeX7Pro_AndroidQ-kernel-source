@@ -1081,8 +1081,10 @@ static int lcm_setbacklight_cmdq(void *dsi, dcs_write_gce cb,
 	char bl_tb4[] = {0xF0, 0xA5, 0xA5};
 	if (!cb)
 		return -1;
+//	if (level >= 190)
+//    	level -= 189;
 	if (level >= 190)
-    	level -= 189;
+		level = (level / 2) - 94;
 	if(B7_flag == 1){
 		cb(dsi, handle, bl_tb3, ARRAY_SIZE(bl_tb3));
 		cb(dsi, handle, bl_tb2, ARRAY_SIZE(bl_tb2));

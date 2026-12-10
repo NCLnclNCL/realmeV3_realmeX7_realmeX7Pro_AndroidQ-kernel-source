@@ -7621,7 +7621,7 @@ int _set_backlight_by_cmdq(unsigned int level)
 {
 	int ret = 0;
 	struct cmdqRecStruct *cmdq_handle_backlight = NULL;
-
+ 	pr_info("_set_backlight_by_cmdq: level = %u\n", level);
 	mmprofile_log_ex(ddp_mmp_get_events()->primary_set_bl,
 		MMPROFILE_FLAG_PULSE, 1, 1);
 	ret = cmdqRecCreate(CMDQ_SCENARIO_PRIMARY_DISP, &cmdq_handle_backlight);
@@ -7670,7 +7670,7 @@ int _set_backlight_by_cmdq(unsigned int level)
 int _set_backlight_by_cpu(unsigned int level)
 {
 	int ret = 0;
-
+ 	pr_info("_set_backlight_by_cpu: level = %u\n", level);
 	if (disp_helper_get_stage() != DISP_HELPER_STAGE_NORMAL) {
 		DISPMSG("%s skip due to stage %s\n",
 			__func__, disp_helper_stage_spy());
@@ -7736,6 +7736,7 @@ int primary_display_setbacklight(unsigned int level)
 {
 	int ret = 0;
 	static unsigned int last_level;
+	 	pr_info("primary_display_setbacklight: level = %u\n", level);
 	bool aal_is_support = disp_aal_is_support();
 
 	DISPFUNC();

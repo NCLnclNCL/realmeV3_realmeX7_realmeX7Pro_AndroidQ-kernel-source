@@ -5531,7 +5531,9 @@ static void oppo_chg_update_ui_soc(struct oppo_chg_chip *chip)
 			charger_xlog_printk(CHG_LOG_CRTI, "charging ui_soc:%d,soc:%d,down_limit:%d,up_limit:%d\n",
 				chip->ui_soc, chip->soc, soc_down_limit, soc_up_limit);
 		}
-
+		//
+		chg_work(chip);
+		//
 		charger_xlog_printk(CHG_LOG_CRTI, "ui_soc:%d,waiting_for_ffc:%d,fastchg_to_ffc:%d,fastchg_start:%d,chg_type=0x%x\n",
 			chip->ui_soc, chip->waiting_for_ffc == false, chip->fastchg_to_ffc == false,
 			oppo_vooc_get_fastchg_started(), oppo_vooc_get_fast_chg_type());
@@ -5650,7 +5652,7 @@ static void battery_update(struct oppo_chg_chip *chip)
 #else
 	power_supply_changed(&chip->batt_psy);
 #endif
-	chg_work(chip);
+
 }
 
 static void oppo_chg_battery_update_status(struct oppo_chg_chip *chip)

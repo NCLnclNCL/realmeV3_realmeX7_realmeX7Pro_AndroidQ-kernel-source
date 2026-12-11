@@ -35,6 +35,9 @@
 #include <tmp_battery.h>
 #include <charging.h>
 #endif
+
+#include <mtk_battery_internal.h>
+
 /* ************************************ */
 /* Weak functions */
 /* ************************************ */
@@ -626,6 +629,25 @@ static int abcct_pep30_max_input_curr_limit = 5000;
 static int abcct_pep30_min_input_curr_limit = 2000;
 static int abcct_pep30_cur_input_curr_limit = 5000;
 
+
+signed int battery_get_uisoc_v3(void)
+{
+	//int boot_mode = get_boot_mode();
+
+//	if ((boot_mode == META_BOOT) ||
+	//	(boot_mode == ADVMETA_BOOT) ||
+//		(boot_mode == FACTORY_BOOT) ||
+	//	(boot_mode == ATE_FACTORY_BOOT))
+	//	return 75;
+
+	return get_mtk_battery()->ui_soc;
+}
+
+signed int battery_get_soc_v3(void)
+{
+	return get_mtk_battery()->soc;
+}
+
 static void bat_chg_info_update(void)
 {
 	int ret = 0;
@@ -634,8 +656,8 @@ static void bat_chg_info_update(void)
 	int pep30_max_input_curr_limit_uA = 0;
 	int pep30_min_input_curr_limit_uA = 0;
 
-	bat_info_soc = battery_get_soc();
-	bat_info_uisoc = battery_get_uisoc();
+	bat_info_soc = battery_get_soc_v3();
+	bat_info_uisoc = battery_get_uisoc_v3();
 	if (cl_bcct_klog_on == 1) {
 		bat_info_vbat = battery_get_bat_voltage();
 		bat_info_ibat = battery_get_bat_current();

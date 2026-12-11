@@ -720,32 +720,6 @@ int charger_psy_event(struct notifier_block *nb, unsigned long event, void *v)
 	return NOTIFY_DONE;
 }
 
-void mtk_charger_int_handler(void)
-{
-	chr_err("%s\n", __func__);
-
-	if (pinfo == NULL) {
-		chr_err("charger is not rdy ,skip1\n");
-		return;
-	}
-
-	if (pinfo->init_done != true) {
-		chr_err("charger is not rdy ,skip2\n");
-		return;
-	}
-
-	if (mt_get_charger_type() == CHARGER_UNKNOWN) {
-		mutex_lock(&pinfo->cable_out_lock);
-		pinfo->cable_out_cnt++;
-		chr_err("cable_out_cnt=%d\n", pinfo->cable_out_cnt);
-		mutex_unlock(&pinfo->cable_out_lock);
-		charger_manager_notifier(pinfo, CHARGER_NOTIFY_STOP_CHARGING);
-	} else
-		charger_manager_notifier(pinfo, CHARGER_NOTIFY_START_CHARGING);
-
-	chr_err("wake_up_charger\n");
-	_wake_up_charger(pinfo);
-}
 
 static int mtk_charger_plug_in(struct charger_manager *info,
 				enum charger_type chr_type)

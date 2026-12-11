@@ -5641,6 +5641,7 @@ static void fg_update(struct oppo_chg_chip *chip)
 static void battery_update(struct oppo_chg_chip *chip)
 {
 	oppo_chg_update_ui_soc(chip);
+	
 	if (chip->fg_bcl_poll) {
 		fg_update(chip);
 	}
@@ -5649,6 +5650,7 @@ static void battery_update(struct oppo_chg_chip *chip)
 #else
 	power_supply_changed(&chip->batt_psy);
 #endif
+	chg_work(chip);
 }
 
 static void oppo_chg_battery_update_status(struct oppo_chg_chip *chip)
@@ -6739,7 +6741,6 @@ static void oppo_chg_update_work(struct work_struct *work)
 	oppo_chg_kpoc_power_off_check(chip);
 	oppo_chg_other_thing(chip);
 	/* run again after interval */
-	chg_work(chip);
 	schedule_delayed_work(&chip->update_work, OPPO_CHG_UPDATE_INTERVAL);
 }
 

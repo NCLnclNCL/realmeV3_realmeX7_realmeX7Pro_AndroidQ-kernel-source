@@ -662,8 +662,6 @@ static DEVICE_ATTR(pe40, 0664, show_pe40, store_pe40);
 
 /* pump express series end*/
 
-static DEVICE_ATTR(charger_log_level, 0664, show_charger_log_level,
-		store_charger_log_level);
 
 static ssize_t show_pdc_max_watt_level(struct device *dev,
 			struct device_attribute *attr, char *buf)
@@ -2642,9 +2640,6 @@ static int mtk_charger_setup_files(struct platform_device *pdev)
 	if (ret)
 		goto _out;
 
-	ret = device_create_file(&(pdev->dev), &dev_attr_charger_log_level);
-	if (ret)
-		goto _out;
 
 	ret = device_create_file(&(pdev->dev), &dev_attr_pdc_max_watt);
 	if (ret)

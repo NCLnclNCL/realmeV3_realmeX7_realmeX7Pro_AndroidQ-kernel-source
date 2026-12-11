@@ -97,7 +97,10 @@
 
 #define CHG_LOG_CRTI 1
 #define CHG_LOG_FULL 2
-
+#ifdef CONFIG_LIMIT_CHARGER
+#define DEFAULT_CHARGE_STOP_LEVEL 100
+#define DEFAULT_CHARGE_START_LEVEL 0
+#endif
 #define OPCHG_PWROFF_HIGH_BATT_TEMP		770
 #define OPCHG_PWROFF_EMERGENCY_BATT_TEMP	850
 
@@ -711,6 +714,10 @@ struct oppo_chg_chip {
 	int slave_chg_enable_ma;
 	int slave_chg_disable_ma;
 	struct thermal_zone_device *tzd;
+#ifdef CONFIG_LIMIT_CHARGER
+	int charge_stop_level;		/* retail, userspace bd config */
+	int charge_start_level;		/* retail, userspace bd config */
+#endif
 };
 
 

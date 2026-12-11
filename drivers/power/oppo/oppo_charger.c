@@ -1484,7 +1484,78 @@ static int __ref shortc_thread_main(void *data)
 	}
 	return rc;
 }
+#ifdef CONFIG_LIMIT_CHARGER
+//static ssize_t store_BatNotify(struct device *dev,
+//		struct device_attribute *attr, const char *buf, size_t size)
+static ssize_t show_charge_start_level(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+//struct charger_manager *pinfo = dev->driver_data;
 
+	pr_debug("[Battery] show_charge_start_level:  %d\n", g_charger_chip->charge_start_level);
+
+	return sprintf(buf, "%u\n", g_charger_chip->charge_start_level);
+}
+
+static ssize_t store_charge_start_level(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t size)
+{
+//struct charger_manager *pinfo = dev->driver_data;
+ int reg = 0;
+	int ret;
+	if (pinfo == NULL)
+	{
+		chr_err("pinfo==NULL\n");
+		return size;
+	}
+	pr_debug("[Battery] store_charge_start_level\n");
+	if (buf != NULL && size != 0) {
+		pr_debug("[Battery] buf is %s and size is %zu\n", buf, size);
+		ret = kstrtouint(buf, 10, &reg);
+	g_charger_chip->charge_start_level = reg;
+	pr_info("[Battery] store code regs : %d\n", reg);
+	pr_info("[Battery] store code store_charge_start_level:  %d\n", g_charger_chip->charge_start_level);
+//mtk_chgstat_notify(pinfo);
+	}
+	return size;
+}
+static DEVICE_ATTR(charge_start_level, 0644, show_charge_start_level, store_charge_start_level);
+//stop
+static ssize_t show_charge_stop_level(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+//struct charger_manager *pinfo = dev->driver_data;
+
+	pr_debug("[Battery] show_charge_stop_level: %d\n", g_charger_chip->charge_stop_level);
+
+	return sprintf(buf, "%u\n", g_charger_chip->charge_stop_level);
+}
+
+static ssize_t store_charge_stop_level(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t size)
+{
+//struct charger_manager *pinfo = dev->driver_data;
+	 int reg = 0;
+	int ret;
+	if (pinfo == NULL)
+	{
+		chr_err("pinfo==NULL\n");
+		return size;
+	}
+	pr_debug("[Battery] store_charge_stop_level\n");
+	if (buf != NULL && size != 0) {
+		pr_debug("[Battery] buf is %s and size is %zu\n", buf, size);
+		ret = kstrtouint(buf, 10, &reg);
+	g_charger_chip->charge_stop_level = reg;
+	pr_info("[Battery] store code reg : %d\n", reg);
+	pr_info("[Battery] store code store_charge_stop_level : %d\n", g_charger_chip->charge_stop_level);
+	}
+	return size;
+}
+//
+
+static DEVICE_ATTR(charge_stop_level, 0644, show_charge_stop_level, store_charge_stop_level);
+#endif
 int oppo_chg_init(struct oppo_chg_chip *chip)
 {
 	int rc = 0;
@@ -1520,13 +1591,25 @@ int oppo_chg_init(struct oppo_chg_chip *chip)
 		goto power_psy_reg_failed;
 	}
 	chip->batt_psy = batt_psy;
-
+#ifdef CONFIG_LIMIT_CHARGER
+	ret = device_create_file(&(chip->dev), &dev_attr_charge_start_level);
+	if (ret)
+		goto power_psy_reg_failed;
+	ret = device_create_file(&(chip->dev), &dev_attr_charge_stop_level);
+	if (ret)
+		goto power_psy_reg_failed;
+#endif
 
 #ifndef CONFIG_OPPO_CHARGER_MTK
 	chip->pmic_spmi.psy_registered = true;
 #endif
 
 	g_charger_chip = chip;
+#ifdef CONFIG_LIMIT_CHARGER
+	g_charger_chip->charge_stop_level = DEFAULT_CHARGE_STOP_LEVEL;
+	g_charger_chip->charge_start_level = DEFAULT_CHARGE_START_LEVEL;
+	
+#endif
 	oppo_chg_awake_init(chip);
 	power_helper_charge_data_init(chip, oppo_chg_get_battery_data);
 	INIT_DELAYED_WORK(&chip->update_work, oppo_chg_update_work);
@@ -1604,6 +1687,113 @@ int oppo_chg_parse_svooc_dt(struct oppo_chg_chip *chip)
 			chip->vbatt_num,chip->vooc_project);
 	return 0;
 }
+
+#ifdef CONFIG_LIMIT_CHARGER
+//start
+static int is_charging_disabled( int capacity,struct oppo_chg_chip *chip)
+{
+static int s_pingpong = 1;
+	int disable_charging = 0;
+	int upperbd = g_charger_chip->charge_stop_level;
+	int lowerbd = g_charger_chip->charge_start_level;
+	if (chip == NULL)
+	{
+		chr_err("chip==NULL\n");
+		return disable_charging;
+	}
+pr_info("%s: info -- lowerbd=%d, upperbd=%d, capacity=%d\n",
+				__func__, lowerbd, upperbd, capacity);
+				
+	if ((upperbd == DEFAULT_CHARGE_STOP_LEVEL) &&
+	    (lowerbd == DEFAULT_CHARGE_START_LEVEL))
+		return 0;
+	if (upperbd < capacity)
+		return 0;
+	if ((upperbd > lowerbd) &&
+	    (upperbd <= DEFAULT_CHARGE_STOP_LEVEL) &&
+	    (lowerbd >= DEFAULT_CHARGE_START_LEVEL)) {
+	   
+		if (s_pingpong == 1 && upperbd <= capacity) {
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, s_pingpong=%d\n",
+				__func__, lowerbd, upperbd, capacity,s_pingpong );
+			disable_charging = 1;
+		if((chip->chging_on == true)||s_pingpong==1)
+		{
+	oppo_chg_voter_charging_stop(chip, CHG_STOP_VOTER__FULL);
+		}
+		s_pingpong = 0;
+		} else if (s_pingpong == 0  && lowerbd < capacity) {
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, charging off\n",
+				__func__, lowerbd, upperbd, capacity);
+			disable_charging = 1;
+		if(chip->chging_on == true)
+		{
+	oppo_chg_voter_charging_stop(chip, CHG_STOP_VOTER__FULL);
+		}
+		
+		} else if (s_pingpong == 0 && capacity <= lowerbd) {
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, s_pingpong=0->1, charging on\n",
+		__func__, lowerbd, upperbd, capacity);
+			
+		
+		if((chip->chging_on == false)||s_pingpong==0)
+		{
+				oppo_chg_voter_charging_start(chip, CHG_STOP_VOTER__FULL);
+		}
+		s_pingpong = 1;
+		} else {
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, s_pingpong=%d charging on\n",
+				__func__, lowerbd, upperbd, capacity,s_pingpong );
+		if(chip->chging_on == false)
+		{
+				oppo_chg_voter_charging_start(chip, CHG_STOP_VOTER__FULL);
+		}
+
+		}
+	}
+
+	return disable_charging;
+}
+static void chg_work(struct oppo_chg_chip *chip)
+{
+	bool disable_pwrsrc = false;
+	int disable_charging = 0;
+	int capacity = chip->ui_soc;
+//	int rc;
+//	union power_supply_propval pval = {0,};
+//struct charger_manager *pinfo = arg;
+//	rc = power_supply_get_property(pinfo->psy_nb.notifier_call,
+//			POWER_SUPPLY_PROP_CAPACITY, &pval);
+//	if (rc < 0) {
+//		pr_err("ffc Couldn't get bms capacity:%d\n", rc);
+//		goto out;
+//	}
+
+	if (chip == NULL)
+	{
+		 
+		chr_err("chip==NULL\n");
+	}
+	else
+	{
+	
+	disable_charging = is_charging_disabled(capacity, chip);
+	if (disable_charging && capacity > g_charger_chip->charge_stop_level)
+		disable_pwrsrc = true;
+	else
+		disable_pwrsrc = false;
+
+	//if (disable_charging != pinfo->disable_charger) {
+	//	pr_info("set disable_charging(%d)", disable_charging);
+	//	power_supply_set_property(chg_psy, POWER_SUPPLY_PROP_CHARGE_DISABLE,
+	//		     disable_charging);
+	//}
+//pinfo->disable_charger = disable_pwrsrc;
+	}
+//	out:
+//;
+}
+#endif
 
 int oppo_chg_parse_charger_dt(struct oppo_chg_chip *chip)
 {
@@ -6549,6 +6739,7 @@ static void oppo_chg_update_work(struct work_struct *work)
 	oppo_chg_kpoc_power_off_check(chip);
 	oppo_chg_other_thing(chip);
 	/* run again after interval */
+	chg_work(chip);
 	schedule_delayed_work(&chip->update_work, OPPO_CHG_UPDATE_INTERVAL);
 }
 

@@ -10,7 +10,10 @@ config OPPO_CHARGER_MTK
 	bool "OPPO charger on MTK"
 	help
 	  Say Y here to declare charging system is on MTK
-	  
+config LIMIT_CHARGER
+	bool "LIMIT BATTERY CHARGER"
+	help
+	  enable stop charge level.
 config OPPO_SHORT_C_BATT_CHECK
 	bool "OPPO batt short "
 	help

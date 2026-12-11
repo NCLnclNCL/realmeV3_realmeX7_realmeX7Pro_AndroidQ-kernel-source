@@ -36,7 +36,7 @@
 #include <charging.h>
 #endif
 
-#include <mtk_battery_internal.h>
+#include "../drivers/power/supply/mediatek/battery/mtk_battery_internal.h"
 
 /* ************************************ */
 /* Weak functions */

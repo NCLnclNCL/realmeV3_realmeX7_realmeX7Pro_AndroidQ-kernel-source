@@ -1592,10 +1592,10 @@ int oppo_chg_init(struct oppo_chg_chip *chip)
 	}
 	chip->batt_psy = batt_psy;
 #ifdef CONFIG_LIMIT_CHARGER
-	rc = device_create_file(&(chip->dev), &dev_attr_charge_start_level);
+	rc = device_create_file(chip->dev, &dev_attr_charge_start_level);
 	if (rc)
 		goto power_psy_reg_failed;
-	rc = device_create_file(&(chip->dev), &dev_attr_charge_stop_level);
+	rc = device_create_file(chip->dev, &dev_attr_charge_stop_level);
 	if (rc)
 		goto power_psy_reg_failed;
 #endif

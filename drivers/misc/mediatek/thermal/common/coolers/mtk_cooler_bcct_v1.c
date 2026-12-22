@@ -1541,6 +1541,8 @@ static const struct file_operations _cl_chrlmt_fops = {
 
 static int _cl_battery_status_read(struct seq_file *m, void *v)
 {
+    bat_chg_info_update();
+	
 	mtk_cooler_bcct_dprintk("%s\n", __func__);
 
 	seq_printf(m, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",

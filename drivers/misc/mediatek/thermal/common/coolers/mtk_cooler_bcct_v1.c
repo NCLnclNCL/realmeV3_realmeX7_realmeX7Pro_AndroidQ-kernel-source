@@ -37,7 +37,9 @@
 #endif
 
 #include "../drivers/power/supply/mediatek/battery/mtk_battery_internal.h"
-
+#include "../drivers/power/oppo/oppo_charger.h"
+extern int oppo_chg_get_ui_soc(void);
+extern int oppo_chg_get_soc(void);
 /* ************************************ */
 /* Weak functions */
 /* ************************************ */
@@ -656,8 +658,8 @@ static void bat_chg_info_update(void)
 	int pep30_max_input_curr_limit_uA = 0;
 	int pep30_min_input_curr_limit_uA = 0;
 
-	bat_info_soc = battery_get_soc();
-	bat_info_uisoc = battery_get_uisoc();
+	bat_info_soc = oppo_chg_get_soc();
+	bat_info_uisoc = oppo_chg_get_ui_soc();
 	if (cl_bcct_klog_on == 1) {
 		bat_info_vbat = battery_get_bat_voltage();
 		bat_info_ibat = battery_get_bat_current();

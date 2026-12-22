@@ -656,8 +656,8 @@ static void bat_chg_info_update(void)
 	int pep30_max_input_curr_limit_uA = 0;
 	int pep30_min_input_curr_limit_uA = 0;
 
-	bat_info_soc = battery_get_soc_v3();
-	bat_info_uisoc = battery_get_uisoc_v3();
+	bat_info_soc = battery_get_soc();
+	bat_info_uisoc = battery_get_uisoc();
 	if (cl_bcct_klog_on == 1) {
 		bat_info_vbat = battery_get_bat_voltage();
 		bat_info_ibat = battery_get_bat_current();

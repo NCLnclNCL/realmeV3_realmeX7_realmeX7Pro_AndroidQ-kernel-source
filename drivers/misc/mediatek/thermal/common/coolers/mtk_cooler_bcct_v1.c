@@ -36,7 +36,6 @@
 #include <charging.h>
 #endif
 
-#include "../drivers/power/supply/mediatek/battery/mtk_battery_internal.h"
 #include "../drivers/power/oppo/oppo_charger.h"
 extern int oppo_chg_get_ui_soc(void);
 extern int oppo_chg_get_soc(void);
@@ -631,24 +630,6 @@ static int abcct_pep30_max_input_curr_limit = 5000;
 static int abcct_pep30_min_input_curr_limit = 2000;
 static int abcct_pep30_cur_input_curr_limit = 5000;
 
-
-signed int battery_get_uisoc_v3(void)
-{
-	//int boot_mode = get_boot_mode();
-
-//	if ((boot_mode == META_BOOT) ||
-	//	(boot_mode == ADVMETA_BOOT) ||
-//		(boot_mode == FACTORY_BOOT) ||
-	//	(boot_mode == ATE_FACTORY_BOOT))
-	//	return 75;
-
-	return get_mtk_battery()->ui_soc;
-}
-
-signed int battery_get_soc_v3(void)
-{
-	return get_mtk_battery()->soc;
-}
 
 static void bat_chg_info_update(void)
 {

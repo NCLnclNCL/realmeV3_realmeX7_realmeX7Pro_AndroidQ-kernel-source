@@ -3654,7 +3654,7 @@ static void oppo_chg_voter_charging_stop(struct oppo_chg_chip *chip,
 }
 #ifdef CONFIG_LIMIT_CHARGER
 //start
-static int is_charging_disabled( int capacity,struct oppo_chg_chip *chip)
+static int is_charging_disabled( int capacity, int capacity_soc,struct oppo_chg_chip *chip)
 {
 static int s_pingpong = 1;
 	int disable_charging = 0;
@@ -3665,8 +3665,8 @@ static int s_pingpong = 1;
 		chr_err("chip==NULL\n");
 		return disable_charging;
 	}
-pr_info("%s: info -- lowerbd=%d, upperbd=%d, capacity=%d\n",
-				__func__, lowerbd, upperbd, capacity);
+pr_info("%s: info -- lowerbd=%d, upperbd=%d, capacity=%d, capacity_soc=%d\n",
+				__func__, lowerbd, upperbd, capacity, capacity_soc);
 				
 	if ((upperbd == DEFAULT_CHARGE_STOP_LEVEL) &&
 	    (lowerbd == DEFAULT_CHARGE_START_LEVEL))
@@ -3678,8 +3678,8 @@ pr_info("%s: info -- lowerbd=%d, upperbd=%d, capacity=%d\n",
 	    (lowerbd >= DEFAULT_CHARGE_START_LEVEL)) {
 	   
 		if (s_pingpong == 1 && upperbd <= capacity) {
-			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, s_pingpong=%d\n",
-				__func__, lowerbd, upperbd, capacity,s_pingpong );
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, capacity_soc=%d, s_pingpong=%d\n",
+				__func__, lowerbd, upperbd, capacity,capacity_soc,s_pingpong );
 			disable_charging = 1;
 		if((chip->chging_on == true)||s_pingpong==1)
 		{
@@ -3687,8 +3687,8 @@ pr_info("%s: info -- lowerbd=%d, upperbd=%d, capacity=%d\n",
 		}
 		s_pingpong = 0;
 		} else if (s_pingpong == 0  && lowerbd < capacity) {
-			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, charging off\n",
-				__func__, lowerbd, upperbd, capacity);
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, capacity_soc=%d, charging off\n",
+				__func__, lowerbd, upperbd, capacity,capacity_soc);
 			disable_charging = 1;
 		if(chip->chging_on == true)
 		{
@@ -3696,8 +3696,8 @@ pr_info("%s: info -- lowerbd=%d, upperbd=%d, capacity=%d\n",
 		}
 		
 		} else if (s_pingpong == 0 && capacity <= lowerbd) {
-			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, s_pingpong=0->1, charging on\n",
-		__func__, lowerbd, upperbd, capacity);
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, s_pingpong=0->1, capacity_soc=%d, charging on\n",
+		__func__, lowerbd, upperbd, capacity,capacity_soc);
 			
 		
 		if((chip->chging_on == false)||s_pingpong==0)
@@ -3706,8 +3706,8 @@ pr_info("%s: info -- lowerbd=%d, upperbd=%d, capacity=%d\n",
 		}
 		s_pingpong = 1;
 		} else {
-			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, s_pingpong=%d charging on\n",
-				__func__, lowerbd, upperbd, capacity,s_pingpong );
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, capacity_soc=%d, s_pingpong=%d charging on\n",
+				__func__, lowerbd, upperbd, capacity,capacity_soc,s_pingpong );
 		if(chip->chging_on == false)
 		{
 				oppo_chg_voter_charging_start(chip, CHG_STOP_VOTER__FULL);
@@ -3723,6 +3723,7 @@ static void chg_work(struct oppo_chg_chip *chip)
 	bool disable_pwrsrc = false;
 	int disable_charging = 0;
 	int capacity = chip->ui_soc;
+	int capacity_soc = chip->soc;
 //	int rc;
 //	union power_supply_propval pval = {0,};
 //struct charger_manager *pinfo = arg;
@@ -3741,7 +3742,7 @@ static void chg_work(struct oppo_chg_chip *chip)
 	else
 	{
 	
-	disable_charging = is_charging_disabled(capacity, chip);
+	disable_charging = is_charging_disabled(capacity,capacity_soc, chip);
 	if (disable_charging && capacity > g_charger_chip->charge_stop_level)
 		disable_pwrsrc = true;
 	else

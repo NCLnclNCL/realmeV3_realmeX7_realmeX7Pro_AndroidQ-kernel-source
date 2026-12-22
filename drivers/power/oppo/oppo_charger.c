@@ -3696,7 +3696,7 @@ pr_info("%s: info -- lowerbd=%d, upperbd=%d, capacity=%d, capacity_soc=%d\n",
 		}
 		
 		} else if (s_pingpong == 0 && capacity <= lowerbd) {
-			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, s_pingpong=0->1, capacity_soc=%d, charging on\n",
+			pr_info("%s: lowerbd=%d, upperbd=%d, capacity=%d, capacity_soc=%d, s_pingpong=0->1, charging on\n",
 		__func__, lowerbd, upperbd, capacity,capacity_soc);
 			
 		

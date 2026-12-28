@@ -2429,7 +2429,7 @@ PROC_FOPS_RW(gpufreq_limit_table);
 //huxiaokai@shanghai. 2019/6/24. add max/min/cur gpufreq information show
 PROC_FOPS_RO(max_freq);
 PROC_FOPS_RO(min_freq);
-PROC_FOPS_RO(gpu_control),
+PROC_FOPS_RO(gpu_control);
 PROC_FOPS_RO(cur_freq);
 #endif /* VENDOR_EDIT */
 PROC_FOPS_RO(gpufreq_dfd_test);

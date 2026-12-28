@@ -1451,6 +1451,56 @@ int mt_gpufreq_scene_protect(unsigned int min_freq, unsigned int max_freq)
 	return 0;
 }
 EXPORT_SYMBOL(mt_gpufreq_scene_protect);
+static int mt_set_gpu_freq_limit(u32 gpu_index, u32 min_freq, u32 max_freq)
+{
+	int ret = 0;
+
+	if (min_freq > max_freq) {
+		pr_err("GPU: Invalid min_freq:%u max_freq:%u\n", min_freq, max_freq);
+		return -EINVAL;
+	}
+
+	ret = mt_gpufreq_scene_protect(min_freq, max_freq);
+	if (ret) {
+		pr_err("GPU freq setting min_freq:%u max_freq:%u Failed\n", min_freq, max_freq);
+		return ret;
+	}
+	return 0;
+}
+
+static ssize_t mt_gpu_control_proc_write(struct file *file,
+        const char __user *buffer, size_t count, loff_t *ppos)
+{
+	char buf[64];
+    unsigned int min_freq, max_freq;
+    unsigned int len = 0;
+	unsigned int value = 0;
+    int ret = -EFAULT;
+
+	len = (count < (sizeof(buf) - 1)) ? count : (sizeof(buf) - 1);
+
+    if (copy_from_user(buf, buffer, len))
+        goto out;
+
+    buf[len] = '\0'; // đảm bảo kết thúc chuỗi
+
+    ret = sscanf(buf, "%u %u", &min_freq, &max_freq);
+    if (ret == 2) {
+        ret = mt_set_gpu_freq_limit(0, min_freq, max_freq);
+        if (ret)
+            return ret;
+    } else {
+        pr_err("GPU control: invalid input (expected: min max)\n");
+        return -EINVAL;
+    }
+out:
+	return (ret < 0) ? ret : count;
+}
+static int mt_gpu_control_proc_show(struct seq_file *m, void *v)
+{
+	seq_printf(m, "%d %d\n", g_opp_table[g_segment_min_opp_idx].gpufreq_khz , g_opp_table[g_segment_max_opp_idx].gpufreq_khz);
+	return 0;
+}
 #endif /* VENDOR_EDIT */
 
 
@@ -2379,6 +2429,7 @@ PROC_FOPS_RW(gpufreq_limit_table);
 //huxiaokai@shanghai. 2019/6/24. add max/min/cur gpufreq information show
 PROC_FOPS_RO(max_freq);
 PROC_FOPS_RO(min_freq);
+PROC_FOPS_RO(gpu_control),
 PROC_FOPS_RO(cur_freq);
 #endif /* VENDOR_EDIT */
 PROC_FOPS_RO(gpufreq_dfd_test);
@@ -2407,6 +2458,7 @@ static int __mt_gpufreq_create_procfs(void)
 //huxiaokai@shanghai. hypnus. 2019/6/24. add max/min/cur gpu freq.
 		PROC_ENTRY(max_freq),
 		PROC_ENTRY(min_freq),
+		PROC_ENTRY(gpu_control),
 		PROC_ENTRY(cur_freq),
 #endif /* VENDOR_EDIT */
 		PROC_ENTRY(gpufreq_dfd_test),
